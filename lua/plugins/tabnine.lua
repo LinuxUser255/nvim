@@ -1,40 +1,33 @@
--- DISABLED: TabNine binary download fails with 403 error
--- Re-enable when TabNine fixes their CDN/download infrastructure
+-- codota/tabnine-nvim provides inline ghost-text suggestions + Tabnine Chat.
+-- The nvim-cmp popup integration is handled by tzachar/cmp-tabnine
+-- (registered as a dependency of nvim-cmp in plugins/nvim-cmp.lua).
 return {
   'codota/tabnine-nvim',
-  enabled = true,  -- Maybe Disabled due to 403 Node.js download error
+  enabled = true,
   build = "./dl_binaries.sh",
-  lazy = true,
-  -- priority = 1000,
+  -- Load on InsertEnter so :TabnineStatus and completions work without
+  -- requiring the user to invoke a command manually. Previous config had
+  -- `lazy = true` with no trigger, so the plugin never loaded.
+  event = "InsertEnter",
+  cmd = {
+    "TabnineStatus", "TabnineHub", "TabnineLogin", "TabnineLogout",
+    "TabnineToggle", "TabnineEnable", "TabnineDisable",
+    "TabnineChat", "TabnineChatHistory", "TabnineChatNew",
+    "TabnineEdit", "TabnineFix", "TabnineExplain",
+    "TabnineDocument", "TabnineGenerate",
+  },
   config = function()
-    -- macOS branch: Configure Tabnine for direct integration
     require('tabnine').setup({
       disable_auto_comment = true,
-      accept_keymap = "<Tab>",  -- Tab will work through nvim-cmp
+      accept_keymap = "<Tab>",
       dismiss_keymap = "<C-]>",
       debounce_ms = 800,
-      suggestion_color = {gui = "#808080", cterm = 244},
-      exclude_filetypes = {"TelescopePrompt", "vim"},
-      -- Enable Tabnine Chat feature
+      suggestion_color = { gui = "#808080", cterm = 244 },
+      exclude_filetypes = { "TelescopePrompt", "vim" },
       chat = {
         enable = true,
-        shortcut = "<leader>tc", -- Shortcut to open Tabnine Chat
-      }
+      },
     })
-
-    -- Register cmp_tabnine source for nvim-cmp
-    local has_cmp_tabnine, cmp_tabnine = pcall(require, 'cmp_tabnine.config')
-    if has_cmp_tabnine then
-      cmp_tabnine:setup({
-        max_lines = 1000,
-        max_num_results = 3,
-        sort = true,
-        run_on_every_keystroke = true,
-        snippet_placeholder = '..',
-        ignored_file_types = {},
-        show_prediction_strength = false
-      })
-    end
 
     -- Keymaps for common Tabnine commands
     vim.keymap.set("n", "<leader>th", "<cmd>TabnineHub<CR>", { desc = "Open Tabnine Hub" })
