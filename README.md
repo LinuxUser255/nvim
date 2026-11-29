@@ -45,19 +45,6 @@ For more on the architecture of this config, see the docs and illustration here:
 
 <br>
 
-
-
- <a href="https://buymeacoffee.com/chrisbingh8" target="_blank">
-   <img src="https://cdn.buymeacoffee.com/buttons/v2/default-blue.png" alt="Buy Me A Coffee" style="height: 60px; width: 217px;">
-   <br>
-   <span style="color: #FF0000; font-weight: bold; font-size: 26pt;">&nbsp;&nbsp;Support My Work :)</span>
-
- </a>
- <br><br>
-
-
-
-
 # Installation
 
 ### Automated script: build Neovim from source, and this Neovim Config
